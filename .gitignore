@@ -1,6 +1,28 @@
-/.cask
-/.hive-maint
-/custom.el
-/eln-cache
-/elpa
-/var
+# An asterisk "*" matches anything except a slash
+**/#*
+
+**/gnupg
+
+# Ignore all symlinks in all folders
+**/*~
+
+**/Tramp
+**/straight
+
+**/transient
+**/tree-sitter
+**/eln-cache
+**/url
+**/eshell
+
+
+projects
+tramp
+.org-id-locations
+bookmarks
+ielm-history.eld
+.projectile
+projectile-bookmarks.eld
+
+# Ignore archive files
+**/*_archive

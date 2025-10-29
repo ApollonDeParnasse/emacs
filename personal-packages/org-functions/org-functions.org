@@ -1,0 +1,169 @@
+#+auto_tangle: t
+* Org-table utilities
+** DONE Use my-puthash in alist-to-hash-table-test
+CLOSED: [2024-09-09 Mon 22:47]
+:LOGBOOK:
+CLOCK: [2024-09-09 Mon 22:43]--[2024-09-09 Mon 22:47] =>  0:04
+CLOCK: [2024-09-08 Sun 16:14]--[2024-09-08 Sun 16:35] =>  0:21
+:END:
+** DONE Write a create-test-org-table org-function
+CLOSED: [2024-09-09 Mon 23:33]
+:LOGBOOK:
+CLOCK: [2024-09-09 Mon 23:30]--[2024-09-09 Mon 23:33] =>  0:03
+:END:
+** DONE Use create-test-org-table for org-table-to-alist and org-table-to-hash-table
+CLOSED: [2024-09-09 Mon 23:39]
+:LOGBOOK:
+CLOCK: [2024-09-09 Mon 23:35]--[2024-09-09 Mon 23:39] =>  0:04
+:END:
+** DONE Fix org-table-totals-for-date-range-test
+CLOSED: [2024-09-10 Tue 09:42]
+:LOGBOOK:
+CLOCK: [2024-09-10 Tue 09:35]--[2024-09-10 Tue 09:42] =>  0:07
+CLOCK: [2024-09-09 Mon 23:39]--[2024-09-09 Mon 23:45] =>  0:06
+CLOCK: [2024-09-09 Mon 23:20]--[2024-09-09 Mon 23:30] =>  0:10
+:END:
+** DONE Fix org-table-average-for-date-range-test
+CLOSED: [2024-09-10 Tue 20:41]
+:LOGBOOK:
+CLOCK: [2024-09-10 Tue 20:28]--[2024-09-10 Tue 20:41] =>  0:13
+:END:
+** DONE write org-table-totals-by-date-range
+CLOSED: [2024-09-10 Tue 19:20]
+:LOGBOOK:
+CLOCK: [2024-09-10 Tue 19:15]--[2024-09-10 Tue 19:20] =>  0:05
+CLOCK: [2024-09-10 Tue 09:25]--[2024-09-10 Tue 09:35] =>  0:10
+CLOCK: [2024-09-08 Sun 16:09]--[2024-09-08 Sun 16:14] =>  0:05
+CLOCK: [2024-09-08 Sun 14:19]--[2024-09-08 Sun 14:46] =>  0:27
+CLOCK: [2024-09-07 Sat 22:46]--[2024-09-07 Sat 22:58] =>  0:12
+CLOCK: [2024-09-07 Sat 20:07]--[2024-09-07 Sat 20:33] =>  0:26
+CLOCK: [2024-09-07 Sat 19:34]--[2024-09-07 Sat 19:59] =>  0:25
+CLOCK: [2024-09-07 Sat 18:55]--[2024-09-07 Sat 19:31] =>  0:36
+CLOCK: [2024-09-07 Sat 17:12]--[2024-09-07 Sat 17:38] =>  0:26
+CLOCK: [2024-09-07 Sat 16:39]--[2024-09-07 Sat 17:05] =>  0:26
+CLOCK: [2024-09-07 Sat 16:10]--[2024-09-07 Sat 16:35] =>  0:25
+CLOCK: [2024-09-05 Thu 22:45]--[2024-09-05 Thu 23:05] =>  0:20
+CLOCK: [2024-09-05 Thu 22:10]--[2024-09-05 Thu 22:36] =>  0:26
+CLOCK: [2024-09-05 Thu 21:33]--[2024-09-05 Thu 22:00] =>  0:27
+CLOCK: [2024-09-05 Thu 08:44]--[2024-09-05 Thu 08:51] =>  0:07
+- State "TODO"       from              [2024-09-05 Thu 08:44]
+:END:
+** DONE write org-table-average-by-date-range
+CLOSED: [2024-09-10 Tue 20:41]
+:LOGBOOK:
+CLOCK: [2024-09-04 Wed 09:34]--[2024-09-04 Wed 09:50] =>  0:16
+CLOCK: [2024-09-04 Wed 09:31]--[2024-09-04 Wed 09:34] =>  0:03
+- State "TODO"       from              [2024-09-03 Tue 20:40]
+:END:
+
+** DONE Fix org-table-to-hash-table-test
+CLOSED: [2024-09-10 Tue 20:53]
+:LOGBOOK:
+CLOCK: [2024-09-10 Tue 20:41]--[2024-09-10 Tue 20:53] =>  0:12
+CLOCK: [2024-09-09 Mon 23:20]--[2024-09-09 Mon 23:30] =>  0:03
+:END:
+** DONE Revise org-table-totals-for-date-range and org-table-average-for-date-range
+CLOSED: [2025-04-25 Fri 08:28]
+:LOGBOOK:
+CLOCK: [2025-04-25 Fri 08:25]--[2025-04-25 Fri 08:28] =>  0:03
+CLOCK: [2025-04-25 Fri 07:21]--[2025-04-25 Fri 07:58] =>  0:37
+CLOCK: [2025-04-25 Fri 06:28]--[2025-04-25 Fri 06:53] =>  0:25
+CLOCK: [2025-04-25 Fri 05:08]--[2025-04-25 Fri 05:44] =>  0:36
+CLOCK: [2025-04-25 Fri 04:16]--[2025-04-25 Fri 04:41] =>  0:25
+CLOCK: [2025-04-24 Thu 10:31]--[2025-04-24 Thu 11:20] =>  0:49
+CLOCK: [2025-04-24 Thu 09:47]--[2025-04-24 Thu 09:58] =>  0:11
+:END:
+* Org AST utilities
+* Clock Table utilities
+** TODO Write code to use org-clocktable-write-default in source blocks
+*** org-dblock-write:clocktable has some stuff that can be used
+*** TODO tables generator
+*** TODO point generator
+*** TODO variable params, so file can stay the same but scope changes
+* General
+** DONE Write org-link-creator-test
+CLOSED: [2024-09-14 Sat 19:20]
+:LOGBOOK:
+CLOCK: [2024-09-13 Fri 07:40]--[2024-09-13 Fri 07:40] =>  0:00
+CLOCK: [2024-09-12 Thu 21:59]--[2024-09-12 Thu 22:08] =>  0:09
+CLOCK: [2024-09-12 Thu 21:40]--[2024-09-12 Thu 21:54] =>  0:14
+:END:
+** DONE Write org-link-creator
+CLOSED: [2024-09-14 Sat 19:20]
+** DONE Write directory-to-table-of-contents-test
+CLOSED: [2024-09-14 Sat 20:02]
+:LOGBOOK:
+CLOCK: [2024-09-14 Sat 19:51]--[2024-09-14 Sat 20:02] =>  0:11
+CLOCK: [2024-09-14 Sat 19:20]--[2024-09-14 Sat 19:45] =>  0:25
+:END:
+** DONE Write directory-to-table-of-contents
+CLOSED: [2024-09-15 Sun 01:21]
+:LOGBOOK:
+CLOCK: [2024-09-14 Sat 20:25]--[2024-09-14 Sat 20:50] =>  0:25
+CLOCK: [2024-09-14 Sat 20:02]--[2024-09-14 Sat 20:17] =>  0:15
+:END:
+** TODO ob-js always prints undefined
+** TODO org in org-babel
+** TODO why does org-habit not look at time logs?
+** TODO use straight as a way to move personal-packages into submodules that are separate from my .emacs.d?
+** TODO get-bottom-of-source-block-point-test
+** TODO get-bottom-of-source-block-point
+** TODO get-directory-file-list from code used to load files
+** TODO Turn straight code into a tested function
+* imports
+* Load utilities
+#+begin_src elisp :tangle yes
+  (let* ((emacs-directory "~/.config/emacs")         
+  	 (parent-directory "personal-packages")
+  	 (folder "utilities")
+  	 (utilities-directory (file-name-concat emacs-directory parent-directory folder))
+  	 (files (list "data-structure-utilities" "date-utilities"))
+  	 (filenames (mapcar (lambda (file)
+  			      (file-name-concat utilities-directory file))
+  			    files)))
+  	  (mapc 'load filenames))
+#+end_src
+* Org-table functions
+#+NAME: org-table-functions
+#+begin_src emacs-lisp :tangle yes
+
+
+  ;; (defun org-table-to-hash-table-with-iso-formatter (table)    
+  ;;   (org-table-to-hash-table #'iso-timestamp-formatter table))
+
+  ;; (defun org-table-totals-for-date-range (table)
+  ;;   "Create a table where the first column is a day and second column is the sum for that day"
+  ;;   (funcall (pipe #'org-table-to-hash-table-with-iso-formatter #'hash-table-to-list-of-lists) table))
+
+  ;; (defun org-table-average-for-date-range (header table)
+  ;;   (let* ((table-header (concat "Average" "\s" header)))
+  ;;     (funcall (pipe #'org-table-to-hash-table-with-iso-formatter
+  ;; 	       #'hash-table-to-list-of-lists
+  ;; 	       (apply-partially #'mapcar #'tail)
+  ;; 	       #'seq-average
+  ;; 	       (apply-partially #'list table-header))
+  ;; 	       table)))
+
+#+end_src
+* Learn org-links so we don't have to use untested org-superlinks
+** org-link-creator
+#+begin_src elisp :tangle yes
+    (defun org-link-creator (file)
+	(format "** [[file:%s][%s]]\n" file file))
+#+end_src
+** directory-to-table-of-contents
+#+begin_src elisp :tangle yes
+  (defun directory-to-table-of-contents (directory file-extension)
+    (let*((file-regex (concat "\\" file-extension "$"))
+	  (files (directory-files directory nil file-regex))
+	  (file-list (sort files #'string<))
+	  (table-header "* Table des matières\n")
+	  (file-links (mapconcat #'org-link-creator  file-list))
+	  (table-of-contents (mapconcat #'identity (list table-header file-links))))
+	table-of-contents))
+#+end_src
+
+#+RESULTS:
+: directory-to-table-of-contents
+
+

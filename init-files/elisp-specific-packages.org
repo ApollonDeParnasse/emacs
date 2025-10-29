@@ -1,0 +1,34 @@
+#+auto_tangle: t
+* code 
+** setup magit
+#+begin_src emacs-lisp :tangle yes
+  (use-package magit
+    :defer t
+    :bind (("C-c C-g" . magit-status)
+  	  ("C-c p" . magit-push-to-remote))
+    :commands (magit-add-section-hook)
+    :config (magit-add-section-hook 'magit-status-sections-hook
+                          'magit-insert-modules
+                          'magit-insert-stashes
+                          'append))
+#+end_src
+
+** setup dash
+#+begin_src elisp :tangle yes
+  (use-package dash
+    :config (global-dash-fontify-mode)
+    :custom (with-eval-after-load 'info-look
+    (dash-register-info-lookup)))
+#+end_src
+
+#+RESULTS:
+
+** setup s.el
+#+begin_src elisp :tangle yes
+  (use-package s)    
+#+end_src
+
+** setup path
+#+begin_src elisp :tangle yes
+  (use-package exec-path-from-shell)    
+#+end_src

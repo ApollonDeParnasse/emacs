@@ -1,0 +1,88 @@
+#+auto_tangle: t
+* emacs housekeeping
+** basics
+#+begin_src emacs-lisp :tangle yes
+  (menu-bar-mode -1)
+  (tool-bar-mode -1)
+  (scroll-bar-mode -1)
+  (show-paren-mode 1)
+  (line-number-mode 1)
+  (column-number-mode 1)  
+  (setopt warning-minimum-level :emergency
+  	gc-cons-threshold 1000000
+  	  inhibit-startup-message t
+  	  create-lockfiles nil
+  	  ;; don't ask for confirmation when opening symlinked file
+  	  vc-follow-symlinks t
+  	  ;; for tramp
+  	  vc-handled-backends '(SVN Git)
+  	  remote-file-name-inhibit-locks t
+  	  use-short-answers t
+  	  lexical-binding t)
+
+  (put 'upcase-region 'disabled nil)
+  (put 'downcase-region 'disabled nil)
+  (global-unset-key (kbd "C-z"))
+#+end_src
+
+#+RESULTS:
+
+** customize ibuffer 
+#+begin_src emacs-lisp :tangle yes
+  (use-package ibuffer
+    :bind (("C-x C-b" . 'ibuffer))
+    :custom ((ibuffer-use-other-window 't)))
+#+end_src
+
+#+RESULTS:
+: ibuffer
+
+** prevent custom edit from adding settings to init.el
+#+begin_src emacs-lisp :tangle yes
+  (use-package cus-edit
+    :custom
+    (custom-file null-device "Don't store customizations"))			 
+#+end_src
+** initial frame size
+#+begin_src emacs-lisp :tangle yes
+  (use-package frame
+    :custom
+    (initial-frame-alist
+	 '((top . 1) (left . 1) (width . 200) (height . 60))))
+#+end_src
+
+** customize dired                                                   :ATTACH:
+:PROPERTIES:
+:ID:       3aa770b2-39c1-49cf-a59f-8aca44b5b813
+:END:
+#+begin_src emacs-lisp :tangle yes
+  (use-package dired
+    :bind (:map dired-mode-map
+  	      ("C-c C-x a" . 'org-attach-dired-to-subtree))
+    :custom ((dired-recursive-deletes t)
+  	     (dired-vc-rename-file t)
+  	     (dired-create-destination-dirs 'ask)))
+#+end_src
+
+#+RESULTS:
+: org-attach-dired-to-subtree
+
+** customize project.el
+:LOGBOOK:
+CLOCK: [2025-08-08 Fri 07:17]--[2025-08-08 Fri 07:27] =>  0:10
+CLOCK: [2025-08-08 Fri 07:10]--[2025-08-08 Fri 07:17] =>  0:07
+:END:
+#+begin_src emacs-lisp :tangle yes
+  (use-package project
+    :custom ((project-buffers-viewer 'project-list-buffers-ibuffer)
+  	   (project-mode-line t)))
+#+end_src
+
+#+RESULTS:
+
+
+** customize info.el
+#+begin_src emacs-lisp :tangle yes
+  (use-package info
+    :bind (("C-h i" . 'info-other-window)))
+#+end_src

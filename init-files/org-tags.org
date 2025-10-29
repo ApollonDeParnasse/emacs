@@ -1,0 +1,65 @@
+#+auto_tangle: t
+* La vie
+#+begin_src emacs-lisp :tangle yes  
+  (setopt la-vie (list "la-vie"
+  		     '("la-programmation"
+    		    "la-lecture"
+    		    "slop"
+    		    "le-travail")))
+#+end_src
+* La lecture
+#+begin_src emacs-lisp :tangle yes    
+  (setopt la-lecture (list "la-lecture"
+  			 '("l'Informatique"
+  		     "la-combinatoire"
+  		     "la-théories-des-graphes"
+  		     "la-théories-des-nombres"
+  		     "the-manager"
+  		     "code"
+  		     "elisp"
+  		     "javascript"
+  		     "haskell"
+  		     "async"
+  		     "ui")))
+  (setopt mode-de-lecture (list "voix" "esprit"))
+#+end_src
+
+#+RESULTS:
+| lInformatique | laCombinatoire | laThéoriesDesGraphes | laThéoriesDesNombres | theManager | code | elisp | javascript | haskell | async | ui |
+
+* Ensemble
+#+begin_src emacs-lisp :tangle yes
+      (cl-defun create-tag-group ((tag-list-name tag-list))    
+      (append (list (list :startgrouptag))
+  	  (list (list tag-list-name))
+  	  (list (list :grouptags))
+  	  (mapcar #'list tag-list)
+  	  (list (list :endgrouptag))))
+  
+  (setopt org-tag-alist (mapcan #'create-tag-group (list la-lecture la-vie)))
+#+end_src
+
+#+RESULTS:
+| :startgrouptag       |
+| la-lecture           |
+| :grouptags           |
+| lInformatique        |
+| laCombinatoire       |
+| laThéoriesDesGraphes |
+| laThéoriesDesNombres |
+| theManager           |
+| code                 |
+| elisp                |
+| javascript           |
+| haskell              |
+| async                |
+| ui                   |
+| :endgrouptag         |
+| :startgrouptag       |
+| la-vie               |
+| :grouptags           |
+| la-programmation     |
+| la-lecture           |
+| slop                 |
+| le-travail           |
+| :endgrouptag         |

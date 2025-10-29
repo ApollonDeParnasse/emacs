@@ -9,10 +9,6 @@
   (setq user-init-file (or load-file-name buffer-file-name))
   (setq user-emacs-directory (file-name-directory user-init-file))
   (message "Loading %s..." user-init-file)
-  (when (< emacs-major-version 27)
-    (setq package-enable-at-startup nil)
-    ;; (package-initialize)
-    (load-file (expand-file-name "early-init.el" user-emacs-directory)))
   (setq inhibit-startup-buffer-menu t)
   (setq inhibit-startup-screen t)
   (setq inhibit-startup-echo-area-message "locutus")
@@ -202,3 +198,16 @@
 ;; indent-tabs-mode: nil
 ;; End:
 ;;; init.el ends here
+
+(setopt init-files-directory "init-files"
+	  personal-packages "personal-packages")
+
+(let* ((file-regex "\.el$")
+	 (init-files-folder (file-name-concat user-emacs-directory init-files-directory))	 
+	 (first-list (directory-files init-files-folder 't file-regex))
+	 (init-files (mapcar #'file-name-sans-extension first-list))	 
+	 (personal-packages-directory (file-name-concat user-emacs-directory personal-packages))
+	 (second-list (directory-files-recursively personal-packages-directory file-regex))
+	 (personal-packages-files (mapcar #'file-name-sans-extension second-list))
+	 (file-list (seq-concatenate 'list init-files personal-packages-files)))
+    (mapc #'load file-list))

@@ -14,8 +14,7 @@
 
 (with-eval-after-load 'package
   (add-to-list 'package-archives
-               (cons "melpa" "https://melpa.org/packages/")
-               t))
+               (cons "melpa" "https://melpa.org/packages/") t))               
 
 ;; Local Variables:
 ;; no-byte-compile: t

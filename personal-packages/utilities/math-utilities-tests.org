@@ -1,0 +1,53 @@
+#+auto_tangle: t
+* imports
+#+begin_src elisp :tangle yes
+  (let* ((full-parent-directory-path (file-name-directory (or load-file-name buffer-file-name)))
+         (files-to-load '("math-utilities")))
+    (mapc (lambda (file) (load (file-name-concat full-parent-directory-path file))) files-to-load))
+  (require 'dash)
+
+#+END_SRC
+
+* Tests
+** weibull-failure-rate-test
+#+begin_src elisp :tangle yes
+  (ert-deftest weibull-failure-rate-test ()
+    (let* ((test-shape (ert-generate-float-with-min-and-max "shape" :min 0.1 :max 5))
+  	 (test-scale (ert-generate-float-with-min-and-max "scale" :min 0.1 :max 5))
+           (test-time (ert-generate-float-with-min-and-max "time" :min test-scale :max 12))  	 
+  	 (actual-failure-rate (weibull-failure-rate test-shape test-scale test-time)))      
+    (should (> actual-failure-rate 0))))
+#+END_SRC
+** Test non-zero-bounded-modular-addition
+#+BEGIN_SRC emacs-lisp :tangle yes
+
+    (ert-deftest non-zero-bounded-modular-addition-max-test ()
+      (let* ((range-min (ert-generate-integer "min" :min 1))
+    	 (range-max (+ range-min (ert-generate-integer "max" :min 1)))
+    	 (increase 1)
+    	 (expected-result range-min)
+    	 (current-number (1- range-max))
+    	 (actual-result (non-zero-bounded-modular-addition (list range-min range-max) increase current-number)))
+        (should (eql actual-result expected-result))))
+
+
+    (ert-deftest non-zero-bounded-modular-addition-min-test ()
+      (let* ((range-min (ert-generate-integer "min" :min 1))
+    	 (range-max (+ range-min (ert-generate-integer "max" :min 4)))
+    	 (increase 1)
+    	 (expected-result (1+ range-min))
+    	 (current-number range-min)
+    	 (actual-result (non-zero-bounded-modular-addition (list range-min range-max) increase current-number)))
+        (should (eql actual-result expected-result))))
+
+  (ert-deftest non-zero-bounded-modular-addition-basic-integer-test ()
+    (let* ((range-min (ert-generate-integer "min"))
+  	 (range-max (ert-generate-integer "max" :min (1+ (abs range-min))))
+  	 (increase (ert-generate-integer "inc" :min 1))
+  	 (current-number (ert-generate-integer "curr"))
+  	 (actual-result (non-zero-bounded-modular-addition (list range-min range-max) increase current-number)))
+      (should (eql (and (>= actual-result range-min) (< actual-result range-max)) t))))
+
+
+
+#+END_SRC

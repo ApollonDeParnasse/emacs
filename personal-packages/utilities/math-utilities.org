@@ -1,0 +1,103 @@
+#+auto_tangle: t
+* imports
+#+begin_src elisp :tangle yes  
+  (require 'dash)
+#+END_SRC
+
+* DONE weibull-failure-rate
+CLOSED: [2025-05-10 Sat 01:23]
+:LOGBOOK:
+CLOCK: [2025-05-10 Sat 01:20]--[2025-05-10 Sat 01:23] =>  0:03
+- State "TODO"       from "DONE"       [2025-05-10 Sat 01:20]
+CLOCK: [2025-05-10 Sat 01:02]--[2025-05-10 Sat 01:18] =>  0:16
+CLOCK: [2025-05-10 Sat 00:07]--[2025-05-10 Sat 00:35] =>  0:28
+CLOCK: [2025-05-09 Fri 22:56]--[2025-05-09 Fri 23:24] =>  0:28
+CLOCK: [2025-05-09 Fri 22:03]--[2025-05-09 Fri 22:20] =>  0:17
+CLOCK: [2025-05-03 Sat 03:10]--[2025-05-03 Sat 03:36] =>  0:26
+CLOCK: [2025-05-03 Sat 02:09]--[2025-05-03 Sat 02:35] =>  0:26
+:END:
+** gamma = shape
+*** slope
+*** < 1 = Failure rate decreases with time
+*** = 1 = Failure is constant 
+*** > 1 = Failure rate increases with time
+** mu = location
+*** Center of the distribution on the x axis
+*** failure free life
+** alpha = scale     
+*** characteristic life
+*** stretches the distribution
+- Source: https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm
+** implementation
+:PROPERTIES:
+:SOURCE:   https://www.itl.nist.gov/div898/handbook/eda/section3/eda3668.htm
+:END:
+#+begin_src elisp :tangle yes
+
+    (defun weibull-failure-rate (shape scale time)
+      "Estimate failure rate using weibull distribution, scale been
+      thought of as the minimum amount of time we will need to determine
+      if success or failure is possible"
+      (-let (((float-shape float-scale float-time) (mapcar #'float (list shape scale time))))
+        (* (/ float-shape float-scale) (expt (/ float-time float-scale) (1- float-shape)))))
+    
+#+end_src
+
+#+RESULTS:
+
+** DONE weibull-failure-rate as dynamic block
+CLOSED: [2025-05-11 Sun 00:45]
+#+begin_src elisp :tangle yes
+    (defun org-dblock-write:weibull-failure-rate (params)
+      (-let  (((&plist :shape shape :scale scale :time time) params))
+        (insert (format "%s" (weibull-failure-rate shape scale time)))))
+
+#+end_src
+
+* DONE non-zero-bounded-modular-addition
+CLOSED: [2025-05-05 Mon 15:51]
+:PROPERTIES:
+:ID:       dd502398-03e8-4836-94db-081722b0d0bb
+:END:
+:LOGBOOK:
+CLOCK: [2025-05-05 Mon 15:32]--[2025-05-05 Mon 15:51] =>  0:19
+CLOCK: [2025-05-05 Mon 14:33]--[2025-05-05 Mon 15:03] =>  0:30
+- State "TODO"       from "DONE"       [2025-05-05 Mon 14:33]
+CLOCK: [2025-05-03 Sat 12:29]--[2025-05-03 Sat 12:46] =>  0:17
+CLOCK: [2025-05-03 Sat 09:59]--[2025-05-03 Sat 10:28] =>  0:29
+CLOCK: [2025-05-03 Sat 08:48]--[2025-05-03 Sat 09:16] =>  0:28
+CLOCK: [2025-05-03 Sat 07:55]--[2025-05-03 Sat 08:15] =>  0:20
+- State "TODO"       from "DONE"       [2025-05-03 Sat 07:53]
+CLOCK: [2025-05-03 Sat 07:45]--[2025-05-03 Sat 07:53] =>  0:08
+CLOCK: [2025-05-03 Sat 06:34]--[2025-05-03 Sat 06:56] =>  0:22
+CLOCK: [2025-05-03 Sat 05:40]--[2025-05-03 Sat 06:05] =>  0:25
+:END:
+#+begin_src elisp :tangle yes
+  (cl-defun non-zero-bounded-modular-addition ((range-min range-max) increase current-number)
+    (when (>= range-min range-max)
+      (user-error "range-min %d is not less than range-max %d" range-min range-max))
+    (let* ((range-size (- range-max range-min))
+  	 (adjusted-increase (mod increase range-size))
+  	 (current-number-index (- current-number range-min))
+  	 (adjusted-current-number-index (mod current-number-index range-size))
+  	 (new-number-index (mod (+ adjusted-current-number-index adjusted-increase) range-size))
+  	 (new-number (+ range-min new-number-index)))
+    new-number))
+  
+#+end_src
+* Comparison functions
+#+begin_src elisp :tangle yes
+
+  (defalias 'numbers-equal #'=)
+
+  (defalias 'not-equal #'/=)
+
+  (defalias 'less-than #'<)
+
+  (defalias 'less-than-or-equal #'<=)
+
+  (defalias 'greater-than #'>)
+
+  (defalias 'greater-than-or-equal #'>=)
+  
+#+end_src
