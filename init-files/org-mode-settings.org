@@ -160,7 +160,6 @@
 #+begin_src emacs-lisp :tangle yes
   (use-package org-capture
     :after (org)
-
     :bind (("C-c c" . org-capture))
     :config (load "~/.emacs.d/init-files/org-capture-templates"))
 #+end_src   
@@ -171,11 +170,12 @@
 ** customize org-agenda
 #+begin_src emacs-lisp :tangle yes
   (setopt org-directories '("~/org"
-  			  "~/.config/emacs"
+  			  "~/.config/emacs/personal-packages"
+  			  "~/.config/emacs/init-files"
   			  "~/Documents/quickcheck"
   			  "~/Documents/org-time-tracker"))
-  
-  (setopt org-files (flatten-list (mapcar (lambda (directory) (directory-files-recursively directory "org$"))
+
+  (setopt org-files (flatten-list (mapcar (lambda (directory) (directory-files-recursively directory "\.org$"))
   					org-directories)))
   (use-package org-agenda
     :after (org)

@@ -14,7 +14,10 @@
 **/eln-cache
 **/url
 **/eshell
+history
 
+*.elc
+*.eld
 
 projects
 tramp

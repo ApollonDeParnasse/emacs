@@ -18,11 +18,15 @@
   	  vc-handled-backends '(SVN Git)
   	  remote-file-name-inhibit-locks t
   	  use-short-answers t
-  	  lexical-binding t)
+  	  lexical-binding t
+  	  explicit-shell-file-name "/usr/bin/zsh"
+  	  ring-bell-function 'ignore)
 
   (put 'upcase-region 'disabled nil)
   (put 'downcase-region 'disabled nil)
   (global-unset-key (kbd "C-z"))
+
+
 #+end_src
 
 #+RESULTS:

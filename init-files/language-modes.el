@@ -35,8 +35,8 @@
   :mode "\\*.hs\\'"
   :interpreter "haskell")
 
-;; (use-package flycheck    
-;;   :hook (after-init-hook . global-flycheck-mode))
+(use-package flycheck    
+  :hook (after-init-hook . global-flycheck-mode))
 
 (setopt js-eglot-options
 	'(((js-mode :language-id javascript)
@@ -68,14 +68,12 @@
 				       :executeCommandProvider))
   (add-to-list 'eglot-server-programs js-eglot-options))
 
-;; (use-package package-lint)
+(use-package ispell
+  :hook (text-mode . ispell-minor-mode)
+  :custom (ispell-dictionary "english"))
 
-;; (use-package ispell
-;;   :hook (text-mode . ispell-minor-mode)
-;;   :custom (ispell-dictionary "english"))
+(use-package flyspell
+  :hook (text-mode . flyspell-mode))
 
-;; (use-package flyspell
-;;   :hook (text-mode . flyspell-mode))
-
-;; (use-package flyspell-correct
-;;   :bind (:map flyspell-mode-map ("C-;" . flyspell-correct-wrapper)))
+(use-package flyspell-correct
+  :bind (:map flyspell-mode-map ("C-;" . flyspell-correct-wrapper)))

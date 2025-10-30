@@ -21,14 +21,3 @@
     (dash-register-info-lookup)))
 #+end_src
 
-#+RESULTS:
-
-** setup s.el
-#+begin_src elisp :tangle yes
-  (use-package s)    
-#+end_src
-
-** setup path
-#+begin_src elisp :tangle yes
-  (use-package exec-path-from-shell)    
-#+end_src

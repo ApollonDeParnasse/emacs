@@ -20,6 +20,12 @@
     (tool-bar-mode 0))
   (menu-bar-mode 0))
 
+
+(eval-and-compile ; `exec-path-from-shell'
+(add-to-list 'load-path (expand-file-name "lib/exec-path-from-shell" user-emacs-directory))
+(require 'exec-path-from-shell)
+(exec-path-from-shell-initialize))
+
 (eval-and-compile ; `borg'
   (add-to-list 'load-path (expand-file-name "lib/borg" user-emacs-directory))
   (require 'borg)
@@ -31,10 +37,7 @@
   (require 'use-package))
 
 (use-package compat)
-
-(use-package dash
-  :config (global-dash-fontify-mode))
-
+  
 (use-package eieio)
 
 (use-package auto-compile
@@ -112,14 +115,6 @@
     (setq indent-tabs-mode nil))
   (add-hook 'lisp-interaction-mode-hook 'indent-spaces-mode))
 
-(use-package magit
-  :defer t
-  :commands (magit-add-section-hook)
-  :config
-  (magit-add-section-hook 'magit-status-sections-hook
-                          'magit-insert-modules
-                          'magit-insert-stashes
-                          'append))
 
 (use-package man
   :defer t
@@ -187,12 +182,6 @@
                (float-time (time-subtract (current-time)
                                           before-user-init-time))))
             t))
-
-(progn ;     personalize
-  (let ((file (expand-file-name (concat (user-real-login-name) ".el")
-                                user-emacs-directory)))
-    (when (file-exists-p file)
-      (load file))))
 
 ;; Local Variables:
 ;; indent-tabs-mode: nil

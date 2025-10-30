@@ -86,6 +86,7 @@
   					     (sqlite . t)
   					     (shell . t)
   					     (js . t)
+					     (typescript . t)
   					     (org . t)
   					     (scheme . t)
   					     (haskell . t)  						
@@ -97,28 +98,28 @@
   :after (org)
   :custom ((org-babel-default-header-args:emacs-lisp '((:lexical . "t")))))
 
-;; (use-package ob-js
-;;   :after (org)
-;;   :custom ((org-babel-js-cmd "node")
-;; 	   (org-babel-js-function-wrapper
-;; 	    "require('process').stdout.write(require('util').inspect(function(){%s\n}()));")))
+(use-package ob-js
+  :after (org)
+  :custom ((org-babel-js-cmd "node")
+	   (org-babel-js-function-wrapper
+	    "require('process').stdout.write(require('util').inspect(function(){%s\n}()));")))
 
-;; (use-package ob-typescript
-;;   :after (org)
-;;   :custom ((org-babel-default-header-args:typescript '((:cmdline . "--noImplicitAny")))))
+(use-package ob-typescript
+  :after (org)
+  :custom ((org-babel-default-header-args:typescript '((:cmdline . "--noImplicitAny")))))
 
 (use-package org-capture
   :after (org)
-
   :bind (("C-c c" . org-capture))
   :config (load "~/.emacs.d/init-files/org-capture-templates"))
 
 (setopt org-directories '("~/org"
-			  "~/.config/emacs"
+			  "~/.config/emacs/personal-packages"
+			  "~/.config/emacs/init-files"
 			  "~/Documents/quickcheck"
 			  "~/Documents/org-time-tracker"))
 
-(setopt org-files (flatten-list (mapcar (lambda (directory) (directory-files-recursively directory "org$"))
+(setopt org-files (flatten-list (mapcar (lambda (directory) (directory-files-recursively directory "\.org$"))
 					org-directories)))
 (use-package org-agenda
   :after (org)
@@ -127,24 +128,24 @@
   (org-agenda-start-with-log-mode t)
   (org-agenda-start-on-weekday 0))
 
-;; (use-package org-pomodoro
-;;   :after (org)
-;;   :commands (org-pomodoro)
-;;   :bind ("M-C-o" . org-pomodoro)
-;;   ;; autosave on pomodorro finish
-;;   :hook ((org-pomodoro-finished . save-buffer)
-;; 	 (org-pomodoro-started . save-buffer)
-;; 	 (org-pomodoro-break-finished . save-buffer))
-;;   :custom
-;;   (org-pomodoro-length 20)
-;;   (org-pomodoro-short-break-length 5)
-;;   (org-pomodoro-clock-break nil)
-;;   (org-pomodoro-long-break-length 20)
-;;   (org-pomodoro-manual-break t)
-;;   (org-pomodoro-keep-killed-pomodoro-time t))
+(use-package org-pomodoro
+  :after (org)
+  :commands (org-pomodoro)
+  :bind ("M-C-o" . org-pomodoro)
+  ;; autosave on pomodorro finish
+  :hook ((org-pomodoro-finished . save-buffer)
+	 (org-pomodoro-started . save-buffer)
+	 (org-pomodoro-break-finished . save-buffer))
+  :custom
+  (org-pomodoro-length 20)
+  (org-pomodoro-short-break-length 5)
+  (org-pomodoro-clock-break nil)
+  (org-pomodoro-long-break-length 20)
+  (org-pomodoro-manual-break t)
+  (org-pomodoro-keep-killed-pomodoro-time t))
 
-;; (use-package org-ml
-;;   :after (org))
+(use-package org-ml
+  :after (org))
 
 (use-package org-id
   :after (org)    
