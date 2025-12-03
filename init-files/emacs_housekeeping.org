@@ -1,5 +1,8 @@
 #+auto_tangle: t
 * emacs housekeeping
+:LOGBOOK:
+CLOCK: [2025-12-03 Wed 03:21]
+:END:
 ** basics
 #+begin_src emacs-lisp :tangle yes
   (menu-bar-mode -1)
@@ -20,11 +23,11 @@
   	  use-short-answers t
   	  lexical-binding t
   	  explicit-shell-file-name "/usr/bin/zsh"
+  	  delete-by-moving-to-trash t
   	  ring-bell-function 'ignore)
 
   (put 'upcase-region 'disabled nil)
   (put 'downcase-region 'disabled nil)
-  (global-unset-key (kbd "C-z"))
 
 
 #+end_src
@@ -84,9 +87,26 @@ CLOCK: [2025-08-08 Fri 07:10]--[2025-08-08 Fri 07:17] =>  0:07
 
 #+RESULTS:
 
-
 ** customize info.el
+:LOGBOOK:
+CLOCK: [2025-12-02 Tue 05:41]--[2025-12-02 Tue 05:43] =>  0:02
+:END:
 #+begin_src emacs-lisp :tangle yes
   (use-package info
     :bind (("C-h i" . 'info-other-window)))
 #+end_src
+** multiple cursors
+#+begin_src elisp :tangle yes
+  (use-package multiple-cursors
+    :bind (("C-S-c C-S-c" . 'mc/edit-lines)
+  	 ("C-S->" . 'mc/mark-next-like-this)
+  	 ("C-S-<" . 'mc/mark-previous-like-this)
+  	 ("C-c C-<" . 'mc/mark-all-like-this)))
+#+end_src
+
+#+RESULTS:
+: mc/mark-all-like-this
+
+
+
+

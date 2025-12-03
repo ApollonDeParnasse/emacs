@@ -2,37 +2,43 @@
 	'(("a" . "export ascii")
 	  ("C" . "comment")
 	  ("c" . "src c")
-	  ("e" . "src elisp")
+	  ("e" . "src elisp :results code")
 	  ("E" . "src elisp :tangle yes")
 	  ("j" . "src js")
 	  ("h" . "src haskell")
 	  ("s" . "src")
 	  ("t" . "src typescript")))  	  
 
+(defun org-summary-todo (n-done n-not-done)
+  (message "done: %s not done: %s" n-done n-not-done)
+  (when (= n-not-done 0)
+    (org-todo "DONE")))
+
+
 (use-package org
   :mode ("\\.org\\'" . org-mode)
   :hook ((org-trigger . save-buffer)
 	 (org-mode . flyspell-mode)
-	 (org-mode . org-auto-tangle-mode))
+	 (org-mode . org-auto-tangle-mode)
+	 (org-after-todo-statistics . org-summary-todo))
   :config  (load "~/.config/emacs/init-files/org-tags")
   :custom (org-todo-keywords
-	   '((sequence "TODO" "|" "DONE")
-	     (sequence "WAITING" "TODO" "|" "DONE" "CANCELED")
-	     (sequence "DO" "|" "DONE")))
-  (org-todo-keyword-faces
-   '(("CANCELED" . "firebrick")
-     ("DO" . "darkorange")
-     ("WAITING" . "darkviolet")))
-  (org-mode-hook nil)
-  (org-use-extra-keys t)
-  (org-treat-insert-todo-heading-as-state-change t "log TODO creation")    
-  (org-log-into-drawer "LOGBOOK" "log into LOGBOOK drawer")
-  (org-log-done 'time)    
-  (org-startup-align-all-tables t)
-  (org-startup-folded 'show2levels)
-  (org-use-property-inheritance t)
-  (org-structure-template-alist custom-structure-templates)
-  (org-use-fast-todo-selection nil))
+	    '((sequence "TODO" "|" "DONE")
+	      (sequence "WAITING" "TODO" "|" "DONE" "CANCELED")
+	      (sequence "DO" "|" "DONE")))
+	   (org-todo-keyword-faces
+	    '(("CANCELED" . "firebrick")
+	      ("DO" . "darkorange")
+	      ("WAITING" . "darkviolet")))
+	   (org-use-extra-keys t)
+	   (org-treat-insert-todo-heading-as-state-change t "log TODO creation")    
+	   (org-log-into-drawer "LOGBOOK" "log into LOGBOOK drawer")
+	   (org-log-done 'time)    
+	   (org-startup-align-all-tables t)
+	   (org-startup-folded 'show2levels)
+	   (org-use-property-inheritance t)
+	   (org-structure-template-alist custom-structure-templates)
+	   (org-use-fast-todo-selection nil))
 
 (use-package org-auto-tangle
   :after (org)
@@ -114,10 +120,11 @@
   :config (load "~/.emacs.d/init-files/org-capture-templates"))
 
 (setopt org-directories '("~/org"
-			  "~/.config/emacs/personal-packages"
+			  "~/.config/emacs/not-ready-for-primetime"  			  
 			  "~/.config/emacs/init-files"
-			  "~/Documents/quickcheck"
-			  "~/Documents/org-time-tracker"))
+			  "~/.config/emacs/lib/quickcheck.el"
+			  "~/.config/emacs/lib/org-time-tracker"
+			  "~/.config/emacs/lib/org-pomodoro"))
 
 (setopt org-files (flatten-list (mapcar (lambda (directory) (directory-files-recursively directory "\.org$"))
 					org-directories)))
@@ -128,14 +135,17 @@
   (org-agenda-start-with-log-mode t)
   (org-agenda-start-on-weekday 0))
 
+(defun save-on-finish ()
+  (when (buffer-file-name)
+    (save-buffer)))
+
 (use-package org-pomodoro
   :after (org)
   :commands (org-pomodoro)
   :bind ("M-C-o" . org-pomodoro)
-  ;; autosave on pomodorro finish
-  :hook ((org-pomodoro-finished . save-buffer)
-	 (org-pomodoro-started . save-buffer)
-	 (org-pomodoro-break-finished . save-buffer))
+  :hook ((org-pomodoro-finished . save-on-finish)
+	 (org-pomodoro-started . save-on-finish)
+	 (org-pomodoro-break-finished . save-on-finish))
   :custom
   (org-pomodoro-length 20)
   (org-pomodoro-short-break-length 5)
@@ -147,7 +157,19 @@
 (use-package org-ml
   :after (org))
 
+(defun insert-file-link-description (file _)
+  (print "Inserting file link")
+  (file-name-with-extension (cadr (string-split file ":"))))
+
+(use-package ol
+  :after (org)
+  :bind (("C-c o" . 'org-store-link))
+  :custom ((org-link-file-path-type 'absolute))
+  :config (org-link-set-parameters "file" :insert-description #'insert-file-link-description))
+
 (use-package org-id
   :after (org)    
   :custom
   (org-id-link-to-org-use-id t))
+
+(setq auto-mode-alist (add-to-list 'auto-mode-alist (cons "\\.orgtbl\\'" #'orgtbl-major-mode)))

@@ -28,11 +28,12 @@
   :mode "\\.json\\'")
 
 (use-package css-mode    
-  :mode "\\*.css\\'"
+  :mode "\\.css\\'"
   :custom (css-indent-offset 2))
 
 (use-package haskell-mode
-  :mode "\\*.hs\\'"
+  :defer t
+  :mode "\\.hs\\'"
   :interpreter "haskell")
 
 (use-package flycheck    
@@ -74,6 +75,3 @@
 
 (use-package flyspell
   :hook (text-mode . flyspell-mode))
-
-(use-package flyspell-correct
-  :bind (:map flyspell-mode-map ("C-;" . flyspell-correct-wrapper)))

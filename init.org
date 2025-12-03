@@ -186,21 +186,17 @@
                                             before-user-init-time))))
               t))
   
-  ;; Local Variables:
-  ;; indent-tabs-mode: nil
-  ;; End:
-  ;;; init.el ends here
-
 #+end_src
 
-** set emacs-directory
-#+begin_src elisp :tangle yes
-  (setopt init-files-directory "init-files"
-	  personal-packages "personal-packages")
-#+end_src
 
 
 * load all files in init-files directory
+** set emacs-directory
+#+begin_src elisp :tangle yes
+  (setopt init-files-directory "init-files"
+	  personal-packages "not-ready-for-primetime")
+#+end_src
+** loading...
 #+begin_src elisp :tangle yes
   (let* ((file-regex "\.el$")
   	 (init-files-folder (file-name-concat user-emacs-directory init-files-directory))	 
@@ -214,6 +210,14 @@
 #+end_src
 
 
+* end
+#+begin_src elisp :tangle yes
+  ;; Local Variables:
+  ;; indent-tabs-mode: nil
+  ;; End:
+  ;;; init.el ends here
+
+#+end_src
 
 
 

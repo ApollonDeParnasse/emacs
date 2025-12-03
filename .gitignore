@@ -18,6 +18,7 @@
 
 *.elc
 *.eld
+**/*_archive
 
 projects
 tramp
@@ -26,6 +27,4 @@ bookmarks
 ielm-history.eld
 .projectile
 projectile-bookmarks.eld
-
-# Ignore archive files
-**/*_archive
+.mc-lists.el

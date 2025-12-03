@@ -16,11 +16,11 @@
 	  use-short-answers t
 	  lexical-binding t
 	  explicit-shell-file-name "/usr/bin/zsh"
+	  delete-by-moving-to-trash t
 	  ring-bell-function 'ignore)
 
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
-(global-unset-key (kbd "C-z"))
 
 (use-package ibuffer
   :bind (("C-x C-b" . 'ibuffer))
@@ -48,3 +48,9 @@
 
 (use-package info
   :bind (("C-h i" . 'info-other-window)))
+
+(use-package multiple-cursors
+  :bind (("C-S-c C-S-c" . 'mc/edit-lines)
+	 ("C-S->" . 'mc/mark-next-like-this)
+	 ("C-S-<" . 'mc/mark-previous-like-this)
+	 ("C-c C-<" . 'mc/mark-all-like-this)))

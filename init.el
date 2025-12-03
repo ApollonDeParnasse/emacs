@@ -183,13 +183,9 @@
                                           before-user-init-time))))
             t))
 
-;; Local Variables:
-;; indent-tabs-mode: nil
-;; End:
-;;; init.el ends here
 
 (setopt init-files-directory "init-files"
-	  personal-packages "personal-packages")
+	  personal-packages "not-ready-for-primetime")
 
 (let* ((file-regex "\.el$")
 	 (init-files-folder (file-name-concat user-emacs-directory init-files-directory))	 
@@ -200,3 +196,8 @@
 	 (personal-packages-files (mapcar #'file-name-sans-extension second-list))
 	 (file-list (seq-concatenate 'list init-files personal-packages-files)))
     (mapc #'load file-list))
+
+;; Local Variables:
+;; indent-tabs-mode: nil
+;; End:
+;;; init.el ends here

@@ -7,6 +7,9 @@
 [submodule "async"]
 	path = lib/async
 	url = https://github.com/jwiegley/emacs-async
+[submodule "atomic-chrome"]
+	path = lib/atomic-chrome
+	url = https://github.com/alpha22jp/atomic-chrome
 [submodule "auto-compile"]
 	path = lib/auto-compile
 	url = https://github.com/emacscollective/auto-compile.git
@@ -28,6 +31,9 @@
 [submodule "diff-hl"]
 	path = lib/diff-hl
 	url = https://github.com/dgutov/diff-hl.git
+[submodule "digs.el"]
+	path = lib/digs.el
+	url = https://github.com/zonuexe/digs.el.git
 [submodule "emacsql"]
 	path = lib/emacsql
 	url = https://github.com/magit/emacsql.git
@@ -43,12 +49,18 @@
 [submodule "git-modes"]
 	path = lib/git-modes
 	url = https://github.com/magit/git-modes.git
+[submodule "haskell-mode"]
+	path = lib/haskell-mode
+	url = https://github.com/haskell/haskell-mode
 [submodule "llama"]
 	path = lib/llama
 	url = https://github.com/tarsius/llama.git
 [submodule "magit"]
 	path = lib/magit
 	url = https://github.com/magit/magit.git
+[submodule "multiple-cursors"]
+	path = lib/multiple-cursors
+	url = https://github.com/magnars/multiple-cursors.el
 [submodule "ob-typescript"]
 	path = lib/ob-typescript
 	url = https://github.com/lurdan/ob-typescript
@@ -61,6 +73,9 @@
 [submodule "org-pomodoro"]
 	path = lib/org-pomodoro
 	url = https://github.com/marcinkoziej/org-pomodoro
+[submodule "org-time-tracker"]
+	path = lib/org-time-tracker
+	url = https://github.com/vHugoObject/org-time-tracker.git
 [submodule "quickcheck.el"]
 	path = lib/quickcheck.el
 	url = https://github.com/vHugoObject/quickcheck.el.git
@@ -73,6 +88,12 @@
 [submodule "treepy"]
 	path = lib/treepy
 	url = https://github.com/volrath/treepy.el.git
+[submodule "websocket"]
+	path = lib/websocket
+	url = https://github.com/ahyatt/emacs-websocket
 [submodule "with-editor"]
 	path = lib/with-editor
 	url = https://github.com/magit/with-editor.git
+[submodule "with-simulated-input"]
+	path = lib/with-simulated-input
+	url = https://github.com/DarwinAwardWinner/with-simulated-input
