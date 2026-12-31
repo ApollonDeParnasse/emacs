@@ -1,27 +1,31 @@
 #+auto_tangle: t
+#+CATEGORY: la-programmation
+#+begin_src elisp :tangle yes
+;;; ...  -*- lexical-binding: t -*-
+#+end_src
 * La vie
-#+begin_src emacs-lisp :tangle yes  
-  (setopt la-vie (list "la-vie"
-  		     '("la-programmation"
-    		    "la-lecture"
-    		    "slop"
-    		    "le-travail")))
+#+begin_src emacs-lisp :tangle yes
+(setopt la-vie (list "la-vie"
+		     '("la-programmation"
+		       "la-lecture"
+		       "slop"
+		       "le-travail")))
 #+end_src
 * La lecture
-#+begin_src emacs-lisp :tangle yes    
-  (setopt la-lecture (list "la-lecture"
-  			 '("l'Informatique"
-  			   "la-combinatoire"
-  			   "la-théories-des-graphes"
-  			   "la-théories-des-nombres"
-  			   "the-manager"
-  			   "code"
-  			   "elisp"
-  			   "javascript"
-  			   "haskell"
-  			   "async"
-  			   "ui")))
-  (setopt mode-de-lecture (list "voix" "esprit"))
+#+begin_src emacs-lisp :tangle yes
+(setopt la-lecture (list "la-lecture"
+			 '("l'Informatique"
+			   "la-combinatoire"
+			   "la-théories-des-graphes"
+			   "la-théories-des-nombres"
+			   "the-manager"
+			   "code"
+			   "elisp"
+			   "javascript"
+			   "haskell"
+			   "async"
+			   "ui")))
+(setopt mode-de-lecture (list "voix" "esprit"))
 #+end_src
 
 #+RESULTS:
@@ -29,14 +33,14 @@
 
 * Ensemble
 #+begin_src emacs-lisp :tangle yes
-  (cl-defun create-tag-group ((tag-list-name tag-list))    
-    (append (list (list :startgrouptag))
-  	  (list (list tag-list-name))
-  	  (list (list :grouptags))
-  	  (mapcar #'list tag-list)
-  	  (list (list :endgrouptag))))
+(cl-defun create-tag-group ((tag-list-name tag-list))
+  (append (list (list :startgrouptag))
+	  (list (list tag-list-name))
+	  (list (list :grouptags))
+	  (mapcar #'list tag-list)
+	  (list (list :endgrouptag))))
 
-  (setopt org-tag-alist (mapcan #'create-tag-group (list la-lecture la-vie)))
+(setopt org-tag-alist (mapcan #'create-tag-group (list la-lecture la-vie)))
 #+end_src
 
 #+RESULTS:

@@ -1,23 +1,103 @@
 #+auto_tangle: t
-* code 
+#+CATEGORY: la-programmation
+#+begin_src elisp :tangle yes
+;;; ...  -*- lexical-binding: t -*-
+#+end_src
+* code
 ** setup magit
+:PROPERTIES:
+:ID:       5bdbf35a-26bd-4ea4-8cdb-1ee39d20ecea
+:END:
 #+begin_src emacs-lisp :tangle yes
-  (use-package magit
-    :defer t
-    :bind (("C-c C-g" . magit-status)
-  	  ("C-c p" . magit-push-to-remote))
-    :commands (magit-add-section-hook)
-    :config (magit-add-section-hook 'magit-status-sections-hook
-                          'magit-insert-modules
-                          'magit-insert-stashes
-                          'append))
+(use-package magit
+  :defer t
+  :bind (("C-c C-g" . magit-status)
+	 ("C-c p" . magit-push-to-remote))
+  :commands (magit-add-section-hook)
+  :config (magit-add-section-hook 'magit-status-sections-hook
+				  'magit-insert-modules
+				  'magit-insert-stashes
+				  'append))
 #+end_src
 
 ** setup dash
 #+begin_src elisp :tangle yes
-  (use-package dash
-    :config (global-dash-fontify-mode)
-    :custom (with-eval-after-load 'info-look
-    (dash-register-info-lookup)))
+(use-package dash
+  :ensure t
+  :config (global-dash-fontify-mode)
+  :custom (with-eval-after-load 'info-look
+	    (dash-register-info-lookup)))
+#+end_src
+** semantic-refactor
+:LOGBOOK:
+CLOCK: [2026-01-31 Sat 12:33]--[2026-01-31 Sat 12:35] =>  0:02
+CLOCK: [2026-01-30 Fri 21:23]--[2026-01-30 Fri 21:27] =>  0:04
+CLOCK: [2026-01-31 Sat 12:11]--[2026-01-31 Sat 12:20] =>  0:09
+:END:
+#+begin_src elisp :tangle yes
+(use-package srefactor
+  :defer t)
+(use-package srefactor-lisp
+  :defer t)
+
+#+end_src
+** auto-compile-mode
+#+begin_src elisp :tangle yes
+(use-package auto-compile
+  :defer t
+  :hook emacs-lisp-mode)
+#+end_src
+** eldoc
+:LOGBOOK:
+CLOCK: [2026-01-31 Sat 12:36]--[2026-01-31 Sat 12:39] =>  0:03
+:END:
+#+begin_src elisp :tangle yes
+(use-package eldoc
+  :hook emacs-lisp-mode)
+#+end_src
+** generate
+#+begin_src elisp :tangle yes
+(use-package generate)
 #+end_src
 
+** spray
+#+begin_src elisp :tangle yes
+(use-package spray
+  :custom ((spray-height 500)
+	   (spray-margin-left 18)
+	   (spray-margin-top 4)))
+(global-set-key (kbd "<f6>") 'spray-mode)
+#+end_src
+
+#+RESULTS:
+: spray-mode
+** recompile personal packages
+:LOGBOOK:
+CLOCK: [2026-05-14 Thu 09:26]--[2026-05-14 Thu 09:28] =>  0:02
+CLOCK: [2026-05-14 Thu 09:09]--[2026-05-14 Thu 09:12] =>  0:03
+CLOCK: [2026-04-18 Sat 22:47]--[2026-04-18 Sat 22:54] =>  0:07
+CLOCK: [2026-02-02 Mon 19:55]--[2026-02-02 Mon 19:56] =>  0:01
+CLOCK: [2026-01-29 Thu 19:54]--[2026-01-29 Thu 19:56] =>  0:02
+CLOCK: [2026-01-29 Thu 19:39]--[2026-01-29 Thu 19:45] =>  0:06
+:END:
+#+begin_src elisp :tangle no
+;; add "~/.config/emacs/lib/org-eldoc/org-eldoc.el"
+(defconst NATIVE (list "~/.config/emacs/lib/org/lisp/org-loaddefs.el"
+		       "~/.config/emacs/lib/org/lisp/org-table.el"
+		       "~/.config/emacs/lib/orgtbl-major-mode/orgtbl-major-mode.el"
+		       "~/.config/emacs/lib/org-time-tracker-mode/org-time-tracker-mode.el"
+		       "~/.config/emacs/lib/org-x/org-x.el"
+		       "~/.config/emacs/lib/generate/generate.el"))
+
+(mapc (lambda (file)
+	(byte-compile-file file))
+      NATIVE)
+
+(mapc (lambda (file)
+	(native-compile-async file 'nil 't))
+      NATIVE)
+
+#+end_src
+
+#+RESULTS:
+| ~/.config/emacs/lib/org/lisp/org.el | ~/.config/emacs/lib/org/lisp/org-agenda.el | ~/.config/emacs/lib/org/lisp/org-loaddefs.el | ~/.config/emacs/lib/org/lisp/org-table.el | ~/.config/emacs/lib/orgtbl-major-mode/orgtbl-major-mode.el | ~/.config/emacs/lib/org-time-tracker-mode/org-time-tracker-mode.el | ~/.config/emacs/lib/org-x/org-x.el | ~/.config/emacs/lib/generate/generate.el |

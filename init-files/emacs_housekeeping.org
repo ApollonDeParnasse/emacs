@@ -1,44 +1,140 @@
 #+auto_tangle: t
+#+CATEGORY: la-programmation
+#+begin_src elisp :tangle yes
+;;; ...  -*- lexical-binding: t -*-
+#+end_src
 * emacs housekeeping
 :LOGBOOK:
-CLOCK: [2025-12-03 Wed 03:21]
+CLOCK: [2025-12-03 Wed 03:21]--[2025-12-03 Wed 03:29] =>  0:08
 :END:
-** basics
+** global settings
+:LOGBOOK:
+CLOCK: [2026-11-15 Sun 11:04]--[2026-11-15 Sun 11:08] =>  0:04
+CLOCK: [2026-11-08 Sun 07:41]--[2026-11-08 Sun 08:02] =>  0:21
+CLOCK: [2026-07-14 Tue 08:16]--[2026-07-14 Tue 08:17] =>  0:01
+:END:
 #+begin_src emacs-lisp :tangle yes
-  (menu-bar-mode -1)
-  (tool-bar-mode -1)
-  (scroll-bar-mode -1)
-  (show-paren-mode 1)
-  (line-number-mode 1)
-  (column-number-mode 1)  
-  (setopt warning-minimum-level :emergency
-  	gc-cons-threshold 1000000
-  	  inhibit-startup-message t
-  	  create-lockfiles nil
-  	  ;; don't ask for confirmation when opening symlinked file
-  	  vc-follow-symlinks t
-  	  ;; for tramp
-  	  vc-handled-backends '(SVN Git)
-  	  remote-file-name-inhibit-locks t
-  	  use-short-answers t
-  	  lexical-binding t
-  	  explicit-shell-file-name "/usr/bin/zsh"
-  	  delete-by-moving-to-trash t
-  	  ring-bell-function 'ignore)
+(menu-bar-mode -1)
+(tool-bar-mode -1)
+(scroll-bar-mode -1)
+(line-number-mode 1)
+(column-number-mode 1)
+(setopt warning-minimum-level :emergency
+	gc-cons-threshold 1000000
+	inhibit-startup-message t
+	create-lockfiles nil
+	vc-follow-symlinks t
+	vc-handled-backends '(SVN Git)
+	remote-file-name-inhibit-locks t
+	use-short-answers t
+	lexical-binding t
+	case-fold-search nil
+	explicit-shell-file-name "/home/earl/.guix-profile/bin/zsh"
+	delete-by-moving-to-trash t
+	ring-bell-function 'ignore
+	native-comp-jit-compilation t
+	enable-local-variables :all
+	save-interprogram-paste-before-kill t
+	initial-buffer-choice "~/org/la-mentale.org"
+	completion-auto-select nil
+	completions-format 'vertical
+	current-time-list nil)
 
-  (put 'upcase-region 'disabled nil)
-  (put 'downcase-region 'disabled nil)
+(global-auto-revert-mode)
+(electric-indent-mode)
+(put 'upcase-region 'disabled nil)
+(put 'downcase-region 'disabled nil)
+
+(load-theme 'manoj-dark t)
+#+end_src
+*** before-save-hook
+:LOGBOOK:
+CLOCK: [2026-07-05 Sun 08:22]--[2026-07-05 Sun 08:25] =>  0:03
+:END:
+#+begin_src elisp :tangle yes
+(defconst FILES-TO-IGNORE
+  (list "test-org.el"))
+
+(cl-defun maybe-delete-trailing-whitespace (&optional (files-to-ignore FILES-TO-IGNORE))
+  (let ((current-file (file-name-nondirectory buffer-file-name)))
+    (unless (member current-file FILES-TO-IGNORE)
+      (delete-trailing-whitespace))))
+
+(add-hook 'before-save-hook #'maybe-delete-trailing-whitespace)
 
 
+#+end_src
+*** global keys
+:PROPERTIES:
+:ID:       66e6ff8b-faca-4fd0-bab7-4be631ba715b
+:END:
+#+begin_src elisp :tangle yes
+(use-package emacs
+  :bind (("C-c C-x C-j" . #'org-clock-goto)))
+#+end_src
+
+#+RESULTS:
+: org-clock-goto
+
+** repeat-mode
+:LOGBOOK:
+CLOCK: [2026-10-12 Mon 10:52]--[2026-10-12 Mon 10:59] =>  0:07
+:END:
+#+begin_src elisp :tangle yes
+(repeat-mode)
+#+end_src
+
+#+RESULTS:
+: t
+
+** minibuffer
+#+begin_src elisp :tangle yes
+(use-package minibuffer
+  :custom ((minibuffer-visible-completions 't)))
 #+end_src
 
 #+RESULTS:
 
-** customize ibuffer 
+** text-mode
 #+begin_src emacs-lisp :tangle yes
-  (use-package ibuffer
-    :bind (("C-x C-b" . 'ibuffer))
-    :custom ((ibuffer-use-other-window 't)))
+(use-package text-mode
+  :hook visual-line-mode)
+#+end_src
+
+#+RESULTS:
+** mouse-avoidance
+:LOGBOOK:
+CLOCK: [2026-02-07 Sat 11:51]--[2026-02-07 Sat 11:55] =>  0:04
+:END:
+#+begin_src elisp :tangle yes
+(use-package avoid
+  :custom (mouse-avoidance-mode 'banish))
+#+end_src
+
+#+RESULTS:
+
+** customize paren
+:LOGBOOK:
+CLOCK: [2026-01-01 Thu 09:09]--[2026-01-01 Thu 09:09] =>  0:00
+:END:
+#+begin_src elisp :tangle yes
+(use-package paren
+  :custom ((show-paren-context-when-offscreen nil)
+	   (show-paren-style 'parenthesis))
+  :init (show-paren-mode 1))
+#+end_src
+
+#+RESULTS:
+
+** TODO customize ibuffer - ibuffer-auto-mode
+:LOGBOOK:
+CLOCK: [2026-12-25 Fri 06:53]--[2026-12-25 Fri 06:58] =>  0:05
+:END:
+#+begin_src emacs-lisp :tangle yes
+(use-package ibuffer
+  :bind (("C-x C-b" . 'ibuffer))
+  :init (add-hook 'ibuffer-hook #'ibuffer-auto-mode)
+  :custom ((ibuffer-use-other-window 't)))
 #+end_src
 
 #+RESULTS:
@@ -46,29 +142,60 @@ CLOCK: [2025-12-03 Wed 03:21]
 
 ** prevent custom edit from adding settings to init.el
 #+begin_src emacs-lisp :tangle yes
-  (use-package cus-edit
-    :custom
-    (custom-file null-device "Don't store customizations"))			 
+(use-package cus-edit
+  :custom
+  (custom-file null-device "Don't store customizations"))
 #+end_src
 ** initial frame size
 #+begin_src emacs-lisp :tangle yes
-  (use-package frame
-    :custom
-    (initial-frame-alist
-	 '((top . 1) (left . 1) (width . 200) (height . 60))))
+(use-package frame
+  :custom
+  (initial-frame-alist
+   '((top . 1) (left . 1) (width . 200) (height . 60))))
 #+end_src
+** dired-add-filename-to-kill-ring
+:LOGBOOK:
+CLOCK: [2026-03-19 Thu 20:26]--[2026-03-19 Thu 20:29] =>  0:03
+:END:
+#+begin_src elisp :tangle yes
+(defun dired-add-filename-to-kill-ring ()
+  (interactive)
+  (kill-new (dired-get-filename)))
+#+end_src
+
+** CANCELED fundamental-mode?
+:LOGBOOK:
+CLOCK: [2026-07-14 Tue 08:11]--[2026-07-14 Tue 08:13] =>  0:02
+:END:
+** CANCELED prog-mode
+:LOGBOOK:
+CLOCK: [2026-07-14 Tue 08:13]--[2026-07-14 Tue 08:14] =>  0:01
+:END:
+#+begin_src elisp :tangle no
+(use-package prog-mode
+  :hook auto-revert-mode)
+#+end_src
+
+#+RESULTS:
+| prog-mode | auto-revert-mode--set-explicitly |
 
 ** customize dired                                                   :ATTACH:
 :PROPERTIES:
 :ID:       3aa770b2-39c1-49cf-a59f-8aca44b5b813
 :END:
+:LOGBOOK:
+CLOCK: [2026-03-19 Thu 07:57]--[2026-03-19 Thu 08:19] =>  0:22
+:END:
 #+begin_src emacs-lisp :tangle yes
-  (use-package dired
-    :bind (:map dired-mode-map
-  	      ("C-c C-x a" . 'org-attach-dired-to-subtree))
-    :custom ((dired-recursive-deletes t)
-  	     (dired-vc-rename-file t)
-  	     (dired-create-destination-dirs 'ask)))
+(use-package dired
+  :bind (:map dired-mode-map
+	      ("C-c l" . dired-add-filename-to-kill-ring)
+	      ("C-c C-x a" . 'org-attach-dired-to-subtree))
+  :custom ((dired-recursive-deletes t)
+	   (dired-vc-rename-file t)
+	   (dired-create-destination-dirs 'ask)
+	   (dired-auto-revert-buffer t)))
+
 #+end_src
 
 #+RESULTS:
@@ -76,37 +203,49 @@ CLOCK: [2025-12-03 Wed 03:21]
 
 ** customize project.el
 :LOGBOOK:
+CLOCK: [2026-07-14 Tue 08:06]--[2026-07-14 Tue 08:06] =>  0:00
 CLOCK: [2025-08-08 Fri 07:17]--[2025-08-08 Fri 07:27] =>  0:10
 CLOCK: [2025-08-08 Fri 07:10]--[2025-08-08 Fri 07:17] =>  0:07
 :END:
 #+begin_src emacs-lisp :tangle yes
-  (use-package project
-    :custom ((project-buffers-viewer 'project-list-buffers-ibuffer)
-  	   (project-mode-line t)))
+(use-package project
+  :custom ((project-buffers-viewer 'project-list-buffers-ibuffer)
+	   (project-mode-line nil)
+	   (project-vc-merge-submodules nil)))
 #+end_src
-
-#+RESULTS:
-
+** TODO shell-mode-hook for guix
+#+begin_src elisp :tangle yes
+(defun maybe-start-guix-container ())
+(add-hook 'shell-mode-hook #'maybe-start-guix-container)
+#+end_src
 ** customize info.el
 :LOGBOOK:
 CLOCK: [2025-12-02 Tue 05:41]--[2025-12-02 Tue 05:43] =>  0:02
 :END:
 #+begin_src emacs-lisp :tangle yes
-  (use-package info
-    :bind (("C-h i" . 'info-other-window)))
+(use-package info
+  :bind (("C-h i" . 'info-other-window)))
 #+end_src
-** multiple cursors
+*** multiple cursors
 #+begin_src elisp :tangle yes
-  (use-package multiple-cursors
-    :bind (("C-S-c C-S-c" . 'mc/edit-lines)
-  	 ("C-S->" . 'mc/mark-next-like-this)
-  	 ("C-S-<" . 'mc/mark-previous-like-this)
-  	 ("C-c C-<" . 'mc/mark-all-like-this)))
+(use-package multiple-cursors
+  :demand t
+  :bind (("C-S-c C-S-c" . 'mc/edit-lines)
+	 ("C-S->" . 'mc/mark-next-like-this)
+	 ("C-S-<" . 'mc/mark-previous-like-this)
+	 ("C-c C-<" . 'mc/mark-all-like-this)))
 #+end_src
 
 #+RESULTS:
 : mc/mark-all-like-this
+** flyspell
+:LOGBOOK:
+CLOCK: [2026-09-03 Thu 18:02]--[2026-09-03 Thu 18:03] =>  0:01
+:END:
+#+begin_src elisp :tangle yes
+(use-package flyspell
+  :custom ((flyspell-delay-use-timer t)
+	   (flyspell-large-region 500)))
+#+end_src
 
-
-
-
+#+RESULTS:

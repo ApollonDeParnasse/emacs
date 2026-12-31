@@ -1,32 +1,39 @@
 #+auto_tangle: t
+#+CATEGORY: la-programmation
+#+begin_src elisp :tangle yes
+;;; ...  -*- lexical-binding: t -*-
+#+end_src
 * Templates
 :PROPERTIES:
 :ID:       281ac9d0-75e3-412b-a380-8c97be802b30
 :END:
 #+begin_src emacs-lisp :tangle yes
-  (setopt org-capture-templates
-  	'(("0" "La nourriture" table-line (file+headline "~/org/la-nourriture.org" "La nourriture")
-  	   "|%T|%^{PROMPT|640}|%^{PROMPT|4}|%^{PROMPT|640}|")  	       
-  	       ("1" "Les dépenses" table-line (file+headline "~/org/les-sous.org" "Les dépenses")
-  		  "|%T|%^{PROMPT}|")
-  	       ("2" "Bench Press" table-line (file+headline "~/org/le-sport.org" "Bench Press")
-  		"|%T|%^{PROMPT|135}|%^{PROMPT|8}|")
-  	       ("3" "Overhead Press" table-line (file+headline "~/org/le-sport.org" "Overhead Press")
-  		"|%T|%^{PROMPT|110}|%^{PROMPT|8}|")
-  	       ("4" "Reverse Grip Bench Press" table-line (file+headline "~/org/le-sport.org" "Reverse Grip Bench Press")
-  		"|%T|%^{PROMPT|50}|%^{PROMPT|8}|")
-  	       ("5" "Squat" table-line (file+headline "~/org/le-sport.org" "Squat") "|%T|%^{PROMPT|10}|%^{PROMPT|10}|")
-  	       ("6" "Front Squat" table-line (file+headline "~/org/le-sport.org" "Front Squat") "|%T|%^{PROMPT|10}|%^{PROMPT|10}|")
-  	       ("7" "Deadlift" table-line (file+headline "~/org/le-sport.org" "Deadlift") "|%T|%^{PROMPT|205}|%^{PROMPT|5}|")
-  	       ("8" "Sumo Deadlift" table-line (file+headline "~/org/le-sport.org" "Sumo Deadlift") "|%T|%^{PROMPT|10}|%^{PROMPT|10}|")  	       
-  	       ("9" "Left Forearm Supination Pronation" table-line (file+headline "~/org/le-sport.org" "Left Forearm Supination Pronation")
-  		"|%T|%^{PROMPT|10}|%^{PROMPT|10}|")
-  	       ("" "Right Forearm Supination Pronation" table-line (file+headline "~/org/le-sport.org" "Right Forearm Supination Pronation")
-  		"|%T|%^{PROMPT|10}|%^{PROMPT|10}|")  	       
-  	       ("9" "Right Wrist Extension" table-line (file+headline "~/org/le-sport.org" "Right Wrist Extension")
-  		"|%T|%^{PROMPT|10}|%^{PROMPT|10}|")))
+(setopt org-capture-templates
+	'(("0" "La nourriture" table-line (file+headline "~/org/la-nourriture.org" "La nourriture")
+	   "|%U|%^{PROMPT|640}|%^{PROMPT|8}|%^{PROMPT|640}|")
+	  ("1" "Les dépenses" table-line (file+headline "~/org/les-sous.org" "Les dépenses")
+	   "|%U|%^{PROMPT}|")
+	  ("2" "Bench Press" table-line (file+headline "~/org/le-sport.org" "Bench Press")
+	   "|%T|%^{PROMPT|92.5}|%^{PROMPT|4}|")
+	  ("3" "Overhead Press" table-line (file+headline "~/org/le-sport.org" "Overhead Press")
+	   "|%T|%^{PROMPT|55}|%^{PROMPT|3}|")
+	  ("4" "Close Grip Bench Press" table-line (file+headline "~/org/le-sport.org" "Close Grip Bench Press")
+	   "|%T|%^{PROMPT|65}|%^{PROMPT|5}|")
+	  ("5" "Squat" table-line (file+headline "~/org/le-sport.org" "Squat") "|%T|%^{PROMPT|120}|%^{PROMPT|3}|")
+	  ("6" "Front Squat" table-line (file+headline "~/org/le-sport.org" "Front Squat") "|%T|%^{PROMPT|102.5}|%^{PROMPT|5}|")
+	  ("7" "Deadlift" table-line (file+headline "~/org/le-sport.org" "Deadlift") "|%T|%^{PROMPT|145}|%^{PROMPT|3}|")
+	  ("8" "Sumo Deadlift" table-line (file+headline "~/org/le-sport.org" "Sumo Deadlift") "|%T|%^{PROMPT|120}|%^{PROMPT|5}|")
+	  ("9" "Left Forearm Supination Pronation" table-line (file+headline "~/org/le-sport.org" "Left Forearm Supination Pronation")
+	   "|%T|%^{PROMPT|10}|%^{PROMPT|10}|")
+	  ("a" "Right Forearm Supination Pronation" table-line (file+headline "~/org/le-sport.org" "Right Forearm Supination Pronation")
+	   "|%T|%^{PROMPT|10}|%^{PROMPT|10}|")
+	  ("b" "Wrist Extensions" table-line (file+headline "~/org/le-sport.org" "Wrist Extensions")
+	   "|%T|%^{PROMPT|35}|%^{PROMPT|3}|")
+	  ("c" "Wrist Curls" table-line (file+headline "~/org/le-sport.org" "Wrist Curls")
+	   "|%T|%^{PROMPT|37.50}|%^{PROMPT|5}|")
+	  ("d" "Reverse Grip Bench Press" table-line (file+headline "~/org/le-sport.org" "Reverse Grip Bench Press")
+	   "|%T|%^{PROMPT|65}|%^{PROMPT|5}|")))
 
-#+end_src   
+#+end_src
 
 #+RESULTS:
-

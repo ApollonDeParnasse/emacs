@@ -34,6 +34,15 @@
 [submodule "digs.el"]
 	path = lib/digs.el
 	url = https://github.com/zonuexe/digs.el.git
+[submodule "doct"]
+	path = lib/doct
+	url = https://github.com/progfolio/doct
+[submodule "emacs-guix"]
+	path = lib/emacs-guix
+	url = https://codeberg.org/guix/emacs-guix.git
+[submodule "emacs-refactor"]
+	path = lib/emacs-refactor
+	url = https://github.com/Wilfred/emacs-refactor
 [submodule "emacsql"]
 	path = lib/emacsql
 	url = https://github.com/magit/emacsql.git
@@ -46,12 +55,30 @@
 [submodule "flycheck"]
 	path = lib/flycheck
 	url = https://github.com/flycheck/flycheck
+[submodule "fun-find"]
+	path = lib/fun-find
+	url = https://github.com/ApollonDeParnasse/fun-find.git
+[submodule "geiser"]
+	path = lib/geiser
+	url = https://gitlab.com/emacs-geiser/geiser
+[submodule "geiser-guile"]
+	path = lib/geiser-guile
+	url = https://gitlab.com/emacs-geiser/guile
+[submodule "generate"]
+	path = lib/generate
+	url = https://github.com/ApollonDeParnasse/generate.git
 [submodule "git-modes"]
 	path = lib/git-modes
 	url = https://github.com/magit/git-modes.git
 [submodule "haskell-mode"]
 	path = lib/haskell-mode
 	url = https://github.com/haskell/haskell-mode
+[submodule "help-find-org-mode"]
+	path = lib/help-find-org-mode
+	url = https://github.com/emacsorphanage/help-find-org-mode
+[submodule "list-utils"]
+	path = lib/list-utils
+	url = https://github.com/rolandwalker/list-utils
 [submodule "llama"]
 	path = lib/llama
 	url = https://github.com/tarsius/llama.git
@@ -66,22 +93,55 @@
 	url = https://github.com/lurdan/ob-typescript
 [submodule "org"]
 	path = lib/org
-	url = https://git.sr.ht/~bzg/org-mode
+	url = https://git.savannah.gnu.org/git/emacs/org-mode.git
 [submodule "org-auto-tangle"]
 	path = lib/org-auto-tangle
 	url = https://github.com/yilkalargaw/org-auto-tangle
+[submodule "org-eldoc"]
+	path = lib/org-eldoc
+	url = https://github.com/ApollonDeParnasse/org-eldoc
+[submodule "org-ml"]
+	path = lib/org-ml
+	url = https://github.com/ndwarshuis/org-ml
 [submodule "org-pomodoro"]
 	path = lib/org-pomodoro
 	url = https://github.com/marcinkoziej/org-pomodoro
-[submodule "org-time-tracker"]
-	path = lib/org-time-tracker
-	url = https://github.com/vHugoObject/org-time-tracker.git
+[submodule "org-time-tracker-mode"]
+	path = lib/org-time-tracker-mode
+	url = https://github.com/ApollonDeParnasse/org-time-tracker-mode
+[submodule "org-x"]
+	path = lib/org-x
+	url = https://github.com/ApollonDeParnasse/org-x.git
+[submodule "orgtbl-major-mode"]
+	path = lib/orgtbl-major-mode
+	url = https://github.com/ApollonDeParnasse/orgtbl-major-mode.git
+[submodule "package-lint"]
+	path = lib/package-lint
+	url = https://github.com/purcell/package-lint
+[submodule "powershell.el"]
+	path = lib/powershell.el
+	url = https://github.com/jschaf/powershell.el
+[submodule "prettier-js"]
+	path = lib/prettier-js
+	url = https://github.com/prettier/prettier-emacs
 [submodule "quickcheck.el"]
 	path = lib/quickcheck.el
-	url = https://github.com/vHugoObject/quickcheck.el.git
+	url = https://github.com/ApollonDeParnasse/quickcheck.el.git
+[submodule "rust-mode"]
+	path = lib/rust-mode
+	url = https://github.com/rust-lang/rust-mode
 [submodule "s"]
 	path = lib/s
 	url = https://github.com/magnars/s.el
+[submodule "semantic-refactor"]
+	path = lib/semantic-refactor
+	url = https://github.com/tuhdo/semantic-refactor.git
+[submodule "seq-extras"]
+	path = lib/seq-extras
+	url = https://github.com/ApollonDeParnasse/seq-extras.git
+[submodule "spray"]
+	path = lib/spray
+	url = https://git.sr.ht/~iank/spray
 [submodule "transient"]
 	path = lib/transient
 	url = https://github.com/magit/transient.git

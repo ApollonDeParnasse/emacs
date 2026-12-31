@@ -6,14 +6,14 @@
   (message "Loading Emacs...done (%.3fs)"
            (float-time (time-subtract before-user-init-time
                                       before-init-time)))
-  (setq user-init-file (or load-file-name buffer-file-name))
-  (setq user-emacs-directory (file-name-directory user-init-file))
+  (setq user-init-file (or load-file-name buffer-file-name)
+	user-emacs-directory (file-name-directory user-init-file))
   (message "Loading %s..." user-init-file)
-  (setq inhibit-startup-buffer-menu t)
-  (setq inhibit-startup-screen t)
-  (setq inhibit-startup-echo-area-message "locutus")
-  (setq initial-buffer-choice t)
-  (setq initial-scratch-message "")
+  (setq inhibit-startup-buffer-menu t
+	inhibit-startup-screen t
+	inhibit-startup-echo-area-message "locutus"
+	initial-buffer-choice t
+	initial-scratch-message "")
   (when (fboundp 'scroll-bar-mode)
     (scroll-bar-mode 0))
   (when (fboundp 'tool-bar-mode)
@@ -22,9 +22,9 @@
 
 
 (eval-and-compile ; `exec-path-from-shell'
-(add-to-list 'load-path (expand-file-name "lib/exec-path-from-shell" user-emacs-directory))
-(require 'exec-path-from-shell)
-(exec-path-from-shell-initialize))
+  (add-to-list 'load-path (expand-file-name "lib/exec-path-from-shell" user-emacs-directory))
+  (require 'exec-path-from-shell)
+  (exec-path-from-shell-initialize))
 
 (eval-and-compile ; `borg'
   (add-to-list 'load-path (expand-file-name "lib/borg" user-emacs-directory))
@@ -37,31 +37,26 @@
   (require 'use-package))
 
 (use-package compat)
-  
+
 (use-package eieio)
 
 (use-package auto-compile
-  :config
-  (setq auto-compile-display-buffer               nil)
-  (setq auto-compile-mode-line-counter            t)
-  (setq auto-compile-source-recreate-deletes-dest t)
-  (setq auto-compile-toggle-deletes-nonlib-dest   t)
-  (setq auto-compile-update-autoloads             t))
+  :custom
+  ((auto-compile-display-buffer               nil)
+   (auto-compile-mode-line-counter            t)
+   (auto-compile-source-recreate-deletes-dest t)
+   (auto-compile-toggle-deletes-nonlib-dest   t)
+   (auto-compile-update-autoloads             t)))
 
 (use-package epkg
   :defer t
-  :init
-  (setq epkg-repository
-        (expand-file-name "var/epkgs/" user-emacs-directory))
-  (setq epkg-database-connector
-        (if (>= emacs-major-version 29) 'sqlite-builtin 'sqlite-module)))
+  :custom
+  ((epkg-repository
+    (expand-file-name "var/epkgs/" user-emacs-directory))
+   (epkg-database-connector 'sqlite-builtin)))
 
 (use-package custom
-  :no-require t
-  :config
-  (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
-  (when (file-exists-p custom-file)
-    (load custom-file)))
+  :no-require t)
 
 (use-package server
   :functions (server-running-p)
@@ -79,55 +74,26 @@
   (font-lock-add-keywords 'emacs-lisp-mode cond-let-font-lock-keywords t))
 
 (use-package diff-hl
+  :custom (diff-hl-draw-borders nil)
   :config
-  (setq diff-hl-draw-borders nil)
   (global-diff-hl-mode)
   (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh t))
 
-(use-package diff-mode
-  :defer t
-  :config
-  (when (>= emacs-major-version 27)
-    (set-face-attribute 'diff-refine-changed nil :extend t)
-    (set-face-attribute 'diff-refine-removed nil :extend t)
-    (set-face-attribute 'diff-refine-added   nil :extend t)))
-
 (use-package dired
   :defer t
-  :config (setq dired-listing-switches "-alh"))
+  :custom (dired-listing-switches "-alh"))
 
 (use-package eldoc
-  :when (version< "25" emacs-version)
   :config (global-eldoc-mode))
-
-(use-package help
-  :defer t
-  :config (temp-buffer-resize-mode))
 
 (progn ;    `isearch'
   (setq isearch-allow-scroll t))
-
-(use-package lisp-mode
-  :config
-  (add-hook 'emacs-lisp-mode-hook 'outline-minor-mode)
-  (add-hook 'emacs-lisp-mode-hook 'reveal-mode)
-  (defun indent-spaces-mode ()
-    (setq indent-tabs-mode nil))
-  (add-hook 'lisp-interaction-mode-hook 'indent-spaces-mode))
-
-
-(use-package man
-  :defer t
-  :config (setq Man-width 80))
 
 (use-package paren
   :config (show-paren-mode))
 
 (use-package prog-mode
-  :config (global-prettify-symbols-mode)
-  (defun indicate-buffer-boundaries-left ()
-    (setq indicate-buffer-boundaries 'left))
-  (add-hook 'prog-mode-hook 'indicate-buffer-boundaries-left))
+  :hook global-prettify-symbols-mode)
 
 (use-package recentf
   :demand t
@@ -137,37 +103,8 @@
   :config (savehist-mode))
 
 (use-package saveplace
-  :when (version< "25" emacs-version)
   :config (save-place-mode))
 
-(use-package simple
-  :config (column-number-mode))
-
-(use-package smerge-mode
-  :defer t
-  :config
-  (when (>= emacs-major-version 27)
-    (set-face-attribute 'smerge-refined-removed nil :extend t)
-    (set-face-attribute 'smerge-refined-added   nil :extend t)))
-
-(progn ;    `text-mode'
-  (add-hook 'text-mode-hook 'indicate-buffer-boundaries-left))
-
-(use-package tramp
-  :defer t
-  :config
-  (add-to-list 'tramp-default-proxies-alist '(nil "\\`root\\'" "/ssh:%h:"))
-  (add-to-list 'tramp-default-proxies-alist '("localhost" nil nil))
-  (add-to-list 'tramp-default-proxies-alist
-               (list (regexp-quote (system-name)) nil nil))
-  (setq vc-ignore-dir-regexp
-        (format "\\(%s\\)\\|\\(%s\\)"
-                vc-ignore-dir-regexp
-                tramp-file-name-regexp)))
-
-(use-package tramp-sh
-  :defer t
-  :config (cl-pushnew 'tramp-own-remote-path tramp-remote-path))
 
 ;;; Tequila worms
 
@@ -183,19 +120,12 @@
                                           before-user-init-time))))
             t))
 
-
-(setopt init-files-directory "init-files"
-	  personal-packages "not-ready-for-primetime")
-
 (let* ((file-regex "\.el$")
-	 (init-files-folder (file-name-concat user-emacs-directory init-files-directory))	 
-	 (first-list (directory-files init-files-folder 't file-regex))
-	 (init-files (mapcar #'file-name-sans-extension first-list))	 
-	 (personal-packages-directory (file-name-concat user-emacs-directory personal-packages))
-	 (second-list (directory-files-recursively personal-packages-directory file-regex))
-	 (personal-packages-files (mapcar #'file-name-sans-extension second-list))
-	 (file-list (seq-concatenate 'list init-files personal-packages-files)))
-    (mapc #'load file-list))
+       (init-files-directory "init-files")
+       (init-files-folder (file-name-concat user-emacs-directory init-files-directory))
+       (first-list (directory-files init-files-folder 't file-regex))
+       (init-files (mapcar #'file-name-sans-extension first-list)))
+  (mapc #'load init-files))
 
 ;; Local Variables:
 ;; indent-tabs-mode: nil
