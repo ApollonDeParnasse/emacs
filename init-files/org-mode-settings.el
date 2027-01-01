@@ -65,7 +65,7 @@
   (when-let* ((ext (file-name-extension (buffer-name)))
 	      (_orgfile-p (equal ext "org")))
     (progn
-      (message "Reverting and refolding %s"
+      (message "Refolding %s"
 	       (buffer-name))
       (org-mode))))
 

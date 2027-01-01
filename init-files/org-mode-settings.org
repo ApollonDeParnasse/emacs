@@ -89,7 +89,7 @@ CLOCK: [2025-11-12 Wed 00:50]--[2025-11-12 Wed 16:54] => 16:04
 #+end_src
 
 #+RESULTS:
-** TODO fix-folding-in-reverted-org-buffers
+** TODO fix-folding-in-reverted-org-buffers - does this work, or is the issue fragility checks?
 :LOGBOOK:
 CLOCK: [2026-12-27 Sun 07:02]--[2026-12-27 Sun 07:07] =>  0:05
 CLOCK: [2026-12-23 Wed 14:58]--[2026-12-23 Wed 15:06] =>  0:08
@@ -99,13 +99,13 @@ CLOCK: [2026-12-23 Wed 14:58]--[2026-12-23 Wed 15:06] =>  0:08
   (when-let* ((ext (file-name-extension (buffer-name)))
 	      (_orgfile-p (equal ext "org")))
     (progn
-      (message "Reverting and refolding %s"
+      (message "Refolding %s"
 	       (buffer-name))
       (org-mode))))
 
 (add-hook 'after-revert-hook #'maybe-reinitialize-folding)
 #+end_src
-
+** TODO does org-agenda mess with the folding in files it opens?
 #+RESULTS:
 | maybe-reinitialize-folding | mc/disable-multiple-cursors-mode | vc-after-revert |
 
